@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purushottam Kumar, senior data scientist</title>
+<meta name="description" content="Purushottam Kumar builds deep learning for medical signals and generative AI systems. Try a live ECG detector, an image scrambler and a searchable résumé.">
+<link rel="canonical" href="https://purushottam22.github.io/">
+<meta property="og:title" content="Purushottam Kumar, senior data scientist">
+<meta property="og:description" content="Deep learning for medical signals, and generative AI systems. With live demos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://purushottam22.github.io/">
+<meta property="og:image" content="https://purushottam22.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Purushottam Kumar","jobTitle":"Senior Data Scientist","url":"https://purushottam22.github.io/","worksFor":{"@type":"Organization","name":"Innominds Software"},"alumniOf":"National Institute of Technology, Durgapur","sameAs":["https://github.com/purushottam22","https://www.linkedin.com/in/purushottam-kumar-29006017a"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="#top">Purushottam Kumar</a>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#lab">Lab</a><a href="#research">Research</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
+  <button id="theme" type="button">Dark mode</button>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="intro">
+    <h1>I teach machines to read heartbeats, breath and language.</h1>
+    <div>
+      <p>I’m Purushottam Kumar, a senior data scientist at Innominds. I build deep learning for medical signals and generative AI systems.</p>
+      <p class="links"><a class="btn" href="#work">See my work</a><a href="Purushottam_kumar.pdf">Résumé (PDF)</a></p>
+    </div>
+  </div>
+  <div class="monitor">
+    <canvas id="ecg" role="img" aria-label="Moving ECG trace with a marker on every heartbeat the detector finds"></canvas>
+    <div class="desk">
+      <dl aria-label="Detector readings">
+        <div><dt>Detected rate</dt><dd><b id="rate">–</b> bpm</dd></div>
+        <div><dt>Beat variation</dt><dd><b id="vary">–</b> %</dd></div>
+        <div><dt>Detector says</dt><dd><b id="says">Listening</b></dd></div>
+      </dl>
+      <div class="knobs">
+        <fieldset><legend>Rhythm</legend>
+          <label><input type="radio" name="rhythm" value="sinus" checked><span>Normal</span></label>
+          <label><input type="radio" name="rhythm" value="afib"><span>Atrial fibrillation</span></label>
+          <label><input type="radio" name="rhythm" value="pvc"><span>Early beats</span></label>
+        </fieldset>
+        <label class="range">Heart rate <input id="bpm" type="range" min="45" max="140" value="72"></label>
+        <label class="range">Noise <input id="noise" type="range" min="0" max="100" value="25"></label>
+        <label class="check"><input id="filter" type="checkbox" checked> Filter the signal</label>
+        <button id="pause" type="button">Pause</button>
+      </div>
+      <p class="note">This signal is synthetic. Your browser generates it, filters it and finds each beat live, and the detector never sees the settings. It is a demo, not a medical tool.</p>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <div class="head"><h2>Selected work</h2><div id="areas" class="chips" role="group" aria-label="Filter projects by area"></div></div>
+  <div id="projects"></div>
+  <p class="more">I have also built proofs of concept for speech to text with NVIDIA Riva, EEG classification and a Microsoft Teams chatbot, plus services in FastAPI and apps in Flutter, React Native and Next.js.</p>
+</section>
+
+<section id="lab" class="lab"><div class="wrap">
+  <h2>Try it yourself</h2>
+  <div class="two">
+    <article>
+      <h3>Scramble my photo, then get it back</h3>
+      <p>The Arnold transformation shuffles every pixel of an image. My 2022 paper applies it to watermarking biomedical images. Nothing is lost: for this 124-pixel photo, the 15th step restores it exactly.</p>
+      <canvas id="cat" width="124" height="124" role="img" aria-label="Portrait of Purushottam Kumar, scrambled by the Arnold transformation"></canvas>
+      <div class="row"><button id="catStep" type="button">Next step</button><button id="catRun" type="button">Run to 15</button><output id="catOut">Original</output></div>
+      <div id="catBar" aria-hidden="true"></div>
+    </article>
+    <article>
+      <h3>Ask my résumé</h3>
+      <p>This is the retrieval half of a RAG system. It ranks passages from my résumé against your question, entirely in your browser. No language model writes the answers.</p>
+      <form id="ask"><label for="q">Your question</label><div class="row"><input id="q" autocomplete="off" placeholder="Has he worked with ECG data?"><button>Ask</button></div></form>
+      <div id="tries" class="chips"></div>
+      <div id="answers" aria-live="polite"></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="research" class="wrap">
+  <h2>Research</h2>
+  <div class="two">
+    <div><h3>Papers</h3><ol id="papers"></ol></div>
+    <div><h3>Talks</h3><ol id="talks"></ol></div>
+  </div>
+  <h3>Open source code</h3>
+  <div id="code"></div>
+</section>
+
+<section id="background" class="wrap back">
+  <img src="assets/portrait.webp" width="306" height="382" loading="lazy" alt="Purushottam Kumar in a light blue shirt and glasses">
+  <div>
+    <h2>Background</h2>
+    <dl class="time">
+      <dt>2021 to now</dt><dd><b>Innominds Software, Hyderabad</b>Senior data scientist. I joined as a trainee software engineer.</dd>
+      <dt>2017 to 2021</dt><dd><b>B.Tech, National Institute of Technology, Durgapur</b>CGPA 8.69 out of 10.</dd>
+      <dt>2020</dt><dd><b>Research intern, NIT Durgapur</b>Secure academic certificates on blockchain.</dd>
+      <dt>2019</dt><dd><b>Research intern, IIT Patna</b>Author profiling from social media text.</dd>
+    </dl>
+    <dl class="skills">
+      <dt>AI</dt><dd>Machine learning, deep learning, NLP, generative AI, RAG, explainable AI, MLOps</dd>
+      <dt>Languages</dt><dd>Python, C, C++, Java, HTML, Solidity</dd>
+      <dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB, Firebase, Databricks</dd>
+      <dt>Platforms</dt><dd>AWS, Linux, Windows, FastAPI, React, blockchain</dd>
+    </dl>
+  </div>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+  <h2>Working on medical signals or generative AI? Write to me.</h2>
+  <p class="mail"><a href="mailto:kumarpurushottam062@gmail.com">kumarpurushottam062@gmail.com</a></p>
+  <p class="links"><a href="https://www.linkedin.com/in/purushottam-kumar-29006017a">LinkedIn</a><a href="https://github.com/purushottam22">GitHub</a><a href="Purushottam_kumar.pdf">Résumé (PDF)</a><span>Patna, Bihar, India</span></p>
+</div></footer>
+<noscript><p class="wrap">Turn on JavaScript to see the project list and demos, or read the <a href="Purushottam_kumar.pdf">résumé</a>.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
